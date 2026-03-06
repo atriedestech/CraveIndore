@@ -1,0 +1,39 @@
+/* base.css - Reset & Global Variables (I'll add more colors as I need them) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #0d9488;
+  --primary-hover: #0f766e;
+  --secondary-color: #F59E0B;
+  --accent-color: #6366F1;
+   --text-main: #0F172A;
+   --text-muted: #64748B;
+   --bg-main: #ccfbf1;
+   --bg-alt: #b2f5ea;
+  --bg-dark: #0F172A;
+   --border-color: #E2E8F0;
+   --glass-bg: rgba(255, 255, 255, 0.85);
+   --glass-border: rgba(15, 23, 42, 0.1);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --premium-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Outfit', sans-serif;
+  color: #0F172A; /* Directly set to match --text-main */
+  background-color: var(--bg-main);
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+main { flex: 1; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 70px 20px; }
+.section-alt { background-color: var(--bg-alt); }
+.section-center { text-align: center; margin-top: 30px; }
+.text-center { text-align: center !important; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
