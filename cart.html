@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- RAHUL'S NOTE: Review & Order page -->
+    <title>Your Cart – CraveIndore</title>
+    <meta name="description" content="Review your cart and place your order." />
+    <meta name="author" content="Rahul" />
+
+    <link rel="icon" href="assets/brand/logo.png" type="image/png" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="index.html">
+                <img src="assets/brand/logo.png" alt="CraveIndore Logo">
+                CraveIndore
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Signup</a></li>
+                <li><a href="cart.html">🛒 Cart <span class="cart-count" id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container cart-page">
+            <h1>Your Shopping Cart</h1>
+
+            <div class="cart-layout">
+
+                <!-- cart items will be loaded here by script.js -->
+                <section class="cart-items" id="cart-items">
+                </section>
+
+                <!-- order total -->
+                <aside class="order-summary">
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span id="delivery-fee">₹0</span>
+                    </div>
+
+                    <hr class="summary-divider" />
+
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span id="grand-total">₹0</span>
+                    </div>
+
+                    <p class="summary-note">Prices include all applicable taxes</p>
+                </aside>
+
+            </div>
+
+            <!-- Delivery Details Form -->
+            <div class="delivery-form-section">
+                <h2>Delivery Details</h2>
+                <form id="delivery-form" onsubmit="placeOrder(event)">
+
+                    <div class="form-group">
+                        <label for="delivery-name">Full Name</label>
+                        <input type="text" id="delivery-name" placeholder="Enter your full name" required />
+                        <span class="field-error" id="delivery-name-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="delivery-mobile">Mobile Number</label>
+                        <div class="mobile-input-wrap">
+                            <span class="country-code">+91</span>
+                            <input type="tel" id="delivery-mobile" placeholder="9876543210" maxlength="10" required />
+                        </div>
+                        <span class="field-error" id="delivery-mobile-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="delivery-address">Delivery Address</label>
+                        <textarea id="delivery-address" rows="3" placeholder="House/Flat No., Street, City, PIN Code"
+                            required></textarea>
+                        <span class="field-error" id="delivery-address-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn-checkout">Place Order</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer-dark">
+        <div class="footer-dark-inner container">
+
+            <!-- Brand -->
+            <div class="fd-brand">
+                <div class="fd-logo">
+                    <img src="assets/brand/logo.png" alt="CraveIndore Logo">
+                    <span>CraveIndore</span>
+                </div>
+                <p class="fd-tagline">A student project for ordering local Indore food. Made with HTML, CSS &amp; JS.</p>
+                <div class="fd-socials">
+                    <a href="#" class="fd-social-btn" aria-label="Instagram">&#x1F4F7;</a>
+                    <a href="#" class="fd-social-btn" aria-label="Facebook">&#x1F465;</a>
+                    <a href="#" class="fd-social-btn" aria-label="Twitter">&#x1F426;</a>
+                </div>
+            </div>
+
+            <!-- Pages -->
+            <div class="fd-col">
+                <h4 class="fd-col-title">Pages</h4>
+                <ul class="fd-links">
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="fd-bottom">
+            <p>© 2026 CraveIndore &nbsp;·&nbsp; Built by Rahul</p>
+        </div>
+    </footer>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p>Processing your order...</p>
+        </div>
+    </div>
+
+    <script src="js/cart.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
